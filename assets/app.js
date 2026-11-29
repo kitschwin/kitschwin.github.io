@@ -2,12 +2,25 @@
 (function () {
   "use strict";
 
+  // [TODO: 申請通過後，將下方網址與各方案專屬結帳連結替換為您的實際網址即可生效]
+  const SUPPORT_LINKS = {
+    tw: "https://oen.tw/",
+    en: "https://ko-fi.com/"
+  };
+
+  const SUPPORT_TIERS = [
+    { priceZh: "NT$ 60", priceEn: "$2", urlTw: "", urlEn: "" },
+    { priceZh: "NT$ 120", priceEn: "$5", urlTw: "", urlEn: "" },
+    { priceZh: "NT$ 250", priceEn: "$10", urlTw: "", urlEn: "" }
+  ];
+
   const I18N = {
     zh: {
       nav_apps: "旗下作品",
       nav_playground: "線上換算體驗",
       nav_craft: "設計理念",
       nav_privacy: "隱私權條款",
+      nav_coffee: "請喝咖啡",
       lang_btn: "EN",
       hero_eyebrow: "台灣獨立開發工作室 · Android 原生工具設計",
       hero_title_1: "打造直覺、精準且",
@@ -104,6 +117,15 @@
       c3_title: "深耕台灣在地生活細節",
       c3_desc: "從 1 台斤 = 600g、1 坪 = 400/121 m²、1 台尺 = 10/33 m 到 1 量米杯 = 180mL，精準解決跨國通用工具忽略的在地需求。",
 
+      sup_badge: "SUPPORT INDEPENDENT STUDIO",
+      sup_heading: "喜歡這些免費小工具嗎？請 KitschLab 喝杯咖啡 ☕",
+      sup_desc: "旗下所有 App 皆免註冊、免費提供使用。如果我們的工具曾幫您省下換算與查詢的寶貴時間，歡迎小額應援支持，讓我們持續維護更新並打造更多貼近日常的實用作品！",
+      tier_1: "美式打氣",
+      tier_2: "拿鐵應援",
+      tier_3: "下午茶套餐",
+      sup_cta: "請開發者喝杯咖啡",
+      sup_methods: "支援 Apple Pay · Google Pay · 信用卡 · 亦可自訂金額",
+
       footer_desc: "專注打造輕快、精準、貼近日常生活的 Android 原生工具應用程式。",
       footer_col_apps: "應用程式",
       footer_col_legal: "開發者資訊與法規",
@@ -118,6 +140,7 @@
       nav_playground: "Live Demo",
       nav_craft: "Philosophy",
       nav_privacy: "Privacy Policy",
+      nav_coffee: "Support",
       lang_btn: "繁中",
       hero_eyebrow: "Independent Android Studio in Taiwan",
       hero_title_1: "Crafted Android Utilities for ",
@@ -213,6 +236,15 @@
       c2_desc: "No sign-ups or logins required. All calculations and favorite unit preferences stay strictly on your device.",
       c3_title: "Exact Local & Global Standards",
       c3_desc: "Exact rational ratios (e.g., 1 Ping = 400/121 m², 1 Taiwan Catty = 600g, 1 Rice Cup = 180mL) without floating-point shortcuts.",
+
+      sup_badge: "SUPPORT INDEPENDENT STUDIO",
+      sup_heading: "Enjoying our free tools? Buy KitschLab a coffee ☕",
+      sup_desc: "All KitschLab utilities are free to use with zero sign-ups. If our apps have saved you time, consider buying us a coffee to help fuel ongoing updates and new everyday utilities!",
+      tier_1: "1 Coffee",
+      tier_2: "2 Coffees",
+      tier_3: "Coffee & Cake",
+      sup_cta: "Buy Me a Coffee",
+      sup_methods: "Supports Apple Pay · Google Pay · Credit Card · Custom Amount",
 
       footer_desc: "Independent Android studio crafting fast, accurate, and thoughtful everyday utilities.",
       footer_col_apps: "Applications",
@@ -385,6 +417,34 @@
   let currentLang = localStorage.getItem("kl_lang") || "zh";
   let currentFlightIdx = 0;
   let currentCat = "weight";
+  let currentTierIdx = 0;
+
+  function renderSupportTiers() {
+    const isZh = currentLang === "zh";
+    const tierBtns = document.querySelectorAll(".coffee-tier");
+    tierBtns.forEach((btn, idx) => {
+      btn.classList.toggle("active", idx === currentTierIdx);
+      const priceEl = btn.querySelector(".tier-price");
+      const tier = SUPPORT_TIERS[idx];
+      if (priceEl && tier) {
+        priceEl.textContent = isZh ? tier.priceZh : tier.priceEn;
+      }
+    });
+
+    const activeTier = SUPPORT_TIERS[currentTierIdx] || SUPPORT_TIERS[0];
+    const priceLabel = isZh ? activeTier.priceZh : activeTier.priceEn;
+    const ctaTextEl = document.getElementById("bmc-cta-text");
+    if (ctaTextEl) {
+      ctaTextEl.textContent = `${I18N[currentLang].sup_cta} · ${priceLabel}`;
+    }
+
+    const bmcBtn = document.getElementById("bmc-main-link");
+    if (bmcBtn) {
+      const specificUrl = isZh ? activeTier.urlTw : activeTier.urlEn;
+      const fallbackUrl = isZh ? SUPPORT_LINKS.tw : (SUPPORT_LINKS.en || SUPPORT_LINKS.tw);
+      bmcBtn.href = specificUrl || fallbackUrl;
+    }
+  }
 
   function formatNum(num) {
     if (!Number.isFinite(num)) return "—";
@@ -549,10 +609,19 @@
 
     renderFlightCard();
     populateConverterCategory(currentCat, true);
+    renderSupportTiers();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
+
+    // Coffee tier visual & price selector
+    document.querySelectorAll(".coffee-tier").forEach((tierBtn, idx) => {
+      tierBtn.addEventListener("click", () => {
+        currentTierIdx = idx;
+        renderSupportTiers();
+      });
+    });
 
     // Flight tabs
     document.querySelectorAll(".flight-tab").forEach((btn, idx) => {

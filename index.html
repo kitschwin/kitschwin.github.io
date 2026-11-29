@@ -38,6 +38,17 @@
       </nav>
 
       <div class="nav-actions">
+        <a href="#support" class="nav-coffee-btn" aria-label="Buy Me a Coffee">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+            <line x1="6" y1="1" x2="6" y2="4"></line>
+            <line x1="10" y1="1" x2="10" y2="4"></line>
+            <line x1="14" y1="1" x2="14" y2="4"></line>
+          </svg>
+          <span data-i18n="nav_coffee">請喝咖啡</span>
+        </a>
+
         <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch Language">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
@@ -551,6 +562,59 @@
             </div>
             <h3 data-i18n="c3_title">深耕台灣在地生活細節</h3>
             <p data-i18n="c3_desc">從 1 台斤 = 600g、1 坪 = 400/121 m²、1 台尺 = 10/33 m 到 1 量米杯 = 180mL，精準解決跨國通用工具忽略的在地需求。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support / Buy Me a Coffee Section -->
+    <section id="support" class="support-section">
+      <div class="container">
+        <div class="support-card">
+          <div>
+            <div class="support-badge-row">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span data-i18n="sup_badge">SUPPORT INDEPENDENT STUDIO</span>
+            </div>
+            <h2 data-i18n="sup_heading">喜歡這些免費小工具嗎？請 KitschLab 喝杯咖啡 ☕</h2>
+            <p data-i18n="sup_desc">
+              旗下所有 App 皆免註冊、免費提供使用。如果我們的工具曾幫您省下換算與查詢的寶貴時間，歡迎小額應援支持，讓我們持續維護更新並打造更多貼近日常的實用作品！
+            </p>
+          </div>
+
+          <div class="support-action-box">
+            <div class="coffee-tiers" role="group" aria-label="Support Tiers">
+              <button type="button" class="coffee-tier active">
+                <span class="tier-emoji">☕</span>
+                <div data-i18n="tier_1">美式打氣</div>
+                <strong class="tier-price">NT$ 60</strong>
+              </button>
+              <button type="button" class="coffee-tier">
+                <span class="tier-emoji">☕☕</span>
+                <div data-i18n="tier_2">拿鐵應援</div>
+                <strong class="tier-price">NT$ 120</strong>
+              </button>
+              <button type="button" class="coffee-tier">
+                <span class="tier-emoji">🍰</span>
+                <div data-i18n="tier_3">下午茶套餐</div>
+                <strong class="tier-price">NT$ 250</strong>
+              </button>
+            </div>
+
+            <a id="bmc-main-link" href="https://oen.tw/" target="_blank" rel="noopener" class="bmc-cta-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+              <span id="bmc-cta-text">請開發者喝杯咖啡 · NT$ 60</span>
+            </a>
+
+            <div class="support-methods" data-i18n="sup_methods">支援 Apple Pay · Google Pay · 信用卡 · 亦可自訂金額</div>
           </div>
         </div>
       </div>
