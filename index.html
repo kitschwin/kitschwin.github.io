@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- [TODO: AeroTPE 上線後可將標題與描述加入 AeroTPE] -->
+  <title>KitschLab — 台灣獨立 Android 開發工作室 | 單位換算系列</title>
+  <meta name="description" content="KitschLab 專注以 Jetpack Compose 與 Material 3 打造直覺、免註冊、重視隱私的 Android 工具應用：重量換算、長度換算、面積換算與容積換算。" />
+  <meta property="og:title" content="KitschLab — Independent Android Studio" />
+  <meta property="og:description" content="Crafted Android utilities for everyday precision: Weight, Length, Area & Volume Unit Converter Series." />
+  <meta property="og:url" content="https://kitschwin.github.io/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("kl_theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="KitschLab Home">
+        <img src="assets/favicon.svg" alt="KitschLab Logo" class="brand-mark" width="34" height="34" />
+        <span>KitschLab</span>
+        <span class="brand-badge">Studio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#apps" data-i18n="nav_apps">旗下作品</a>
+        <a href="#playground" data-i18n="nav_playground">線上換算體驗</a>
+        <a href="#craft" data-i18n="nav_craft">設計理念</a>
+        <a href="privacy.html" data-i18n="nav_privacy">隱私權條款</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch Language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span data-i18n="lang_btn">EN</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">
+          <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">台灣獨立開發工作室 · Android 原生工具設計</span>
+          </div>
+
+          <h1>
+            <span data-i18n="hero_title_1">打造直覺、精準且</span><span class="hero-gradient-text" data-i18n="hero_title_grad">貼近台灣日常</span><span data-i18n="hero_title_2">的行動工具體驗</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            KitschLab 專注於以 Jetpack Compose 與 Material 3 打造輕快、免註冊且重視隱私的 Android 工具應用程式——從台斤、台兩、坪、甲到台尺與量米杯，讓日常與專業換算一鍵秒速完成。
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#apps" class="btn btn-primary">
+              <span data-i18n="hero_cta_primary">探索旗下 App</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#playground" class="btn btn-secondary" data-i18n="hero_cta_secondary">線上體驗單位換算</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong data-i18n="metric_1_val">4 款</strong>
+              <span data-i18n="metric_1_lbl">原生 Android 工具應用</span>
+            </div>
+            <div class="metric-item">
+              <strong data-i18n="metric_2_val">0 帳號</strong>
+              <span data-i18n="metric_2_lbl">免註冊登入・資料留存本機</span>
+            </div>
+            <div class="metric-item">
+              <strong data-i18n="metric_3_val">Material 3</strong>
+              <span data-i18n="metric_3_lbl">Jetpack Compose 現代介面</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Showcase: Unit Converter Suite -->
+        <div class="hero-showcase" aria-label="Unit Converter Suite Preview">
+          <div class="suite-preview-shell">
+            <div class="suite-preview-head">
+              <strong data-i18n="suite_head">KitschLab 單位換算系列</strong>
+              <span class="suite-badge" data-i18n="suite_badge">支援算式輸入</span>
+            </div>
+
+            <div class="suite-mini-apps">
+              <a href="#playground" class="suite-mini-item" data-jump-cat="weight">
+                <img src="assets/icons/weight.png" alt="重量換算" width="42" height="42" />
+                <span data-i18n="tab_weight">重量</span>
+              </a>
+              <a href="#playground" class="suite-mini-item" data-jump-cat="length">
+                <img src="assets/icons/length.png" alt="長度換算" width="42" height="42" />
+                <span data-i18n="tab_length">長度</span>
+              </a>
+              <a href="#playground" class="suite-mini-item" data-jump-cat="area">
+                <img src="assets/icons/area.png" alt="面積換算" width="42" height="42" />
+                <span data-i18n="tab_area">面積</span>
+              </a>
+              <a href="#playground" class="suite-mini-item" data-jump-cat="volume">
+                <img src="assets/icons/volume.png" alt="容積換算" width="42" height="42" />
+                <span data-i18n="tab_volume">容積</span>
+              </a>
+            </div>
+
+            <div class="suite-mock-calc">
+              <div class="mock-row highlight">
+                <span class="mock-unit" data-i18n="suite_u1">面積 · 坪 (Ping)</span>
+                <span class="mock-val">30</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-unit" data-i18n="suite_u2">公制 · 平方公尺 (m²)</span>
+                <span class="mock-val">99.17355</span>
+              </div>
+              <div class="mock-keypad-bar" aria-hidden="true">
+                <span class="mock-key">AC</span>
+                <span class="mock-key">(</span>
+                <span class="mock-key">)</span>
+                <span class="mock-key">^</span>
+                <span class="mock-key">÷</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- [TODO: AeroTPE 上線後開啟：解除下方 aero-preview-shell 註解即可恢復 AeroTPE 首頁互動看板]
+          <div class="aero-preview-shell">
+            <div class="aero-topbar">
+              <div class="aero-brand-mini">
+                <img src="assets/icons/aerotpe.svg" alt="AeroTPE Icon" width="34" height="34" />
+                <div>
+                  <strong>AeroTPE</strong>
+                  <span data-i18n="aero_sub">桃園國際機場 · TPE 即時看板</span>
+                </div>
+              </div>
+              <span class="tdx-pill">
+                <span class="live-dot" style="width:6px;height:6px;"></span>
+                <span data-i18n="aero_live">TDX 即時連線</span>
+              </span>
+            </div>
+
+            <div class="flight-tabs" role="tablist" aria-label="Pinned Flights">
+              <button type="button" class="flight-tab active">BR198 · NRT</button>
+              <button type="button" class="flight-tab">JX800 · NRT</button>
+              <button type="button" class="flight-tab">CI110 · FUK</button>
+            </div>
+
+            <div class="boarding-card">
+              <div class="bc-header">
+                <span class="bc-flight-no" id="bc-flight-title">BR198 · 長榮航空</span>
+                <span class="bc-status" id="bc-status">登機準備 · 準點</span>
+              </div>
+
+              <div class="bc-route">
+                <div class="bc-airport">
+                  <strong>TPE</strong>
+                  <span data-i18n="bc_dep_label">桃園 TPE</span>
+                </div>
+                <div class="bc-arc">
+                  <svg width="88" height="22" viewBox="0 0 88 22" fill="none" aria-hidden="true">
+                    <path d="M4 18 Q44 2 82 14" stroke="#38BDF8" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+                    <circle cx="4" cy="18" r="3" fill="#34D399"/>
+                    <path d="M77 9 L85 14 L76 17 L79 13 Z" fill="#FFFFFF"/>
+                  </svg>
+                  <span><span data-i18n="bc_est">飛行時間</span> <b id="bc-duration">3h 15m</b></span>
+                </div>
+                <div class="bc-airport dest">
+                  <strong id="bc-dest-code">NRT</strong>
+                  <span id="bc-dest-name">東京成田</span>
+                </div>
+              </div>
+
+              <div class="bc-metrics">
+                <div class="bc-metric">
+                  <span data-i18n="bc_terminal_lbl">航廈 / 櫃檯</span>
+                  <strong id="bc-terminal">T2 / 14</strong>
+                </div>
+                <div class="bc-metric">
+                  <span data-i18n="bc_gate_lbl">登機門</span>
+                  <strong id="bc-gate">C5</strong>
+                </div>
+                <div class="bc-metric">
+                  <span data-i18n="bc_dep_time_lbl">表定起飛</span>
+                  <strong id="bc-time">08:50</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="aero-mini-bento">
+              <div class="mini-tile">
+                <span id="bento-park-tag">第二航廈 P4</span>
+                <strong><span id="bento-park-val">428</span> <em data-i18n="bento_spaces">空位</em></strong>
+              </div>
+              <div class="mini-tile">
+                <span id="bento-mrt-tag">A13 直達車</span>
+                <strong><span id="bento-mrt-val">4</span> <em data-i18n="bento_min">分鐘進站</em></strong>
+              </div>
+            </div>
+          </div>
+          [END TODO: AeroTPE Hero Preview] -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Apps Section -->
+    <section id="apps" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="apps_kicker">Featured Products</span>
+          <h2 data-i18n="apps_heading">專為真實生活情境打造的 Android 應用</h2>
+          <p data-i18n="apps_sub">摒棄繁雜選單與冗餘權限，打開瞬間即能完成查詢與計算。</p>
+        </div>
+
+        <!-- [TODO: AeroTPE 上線後開啟：解除下方 flagship-card 註解即可顯示 AeroTPE 旗艦卡片]
+        <article class="flagship-card">
+          <div>
+            <div class="app-identity">
+              <img src="assets/icons/aerotpe.svg" alt="AeroTPE App Icon" class="app-icon-lg" width="72" height="72" />
+              <div>
+                <h3 class="flagship-title" data-i18n="flagship_title">AeroTPE — 桃園機場即時看版</h3>
+                <div class="app-tags">
+                  <span class="tag tag-accent" data-i18n="flagship_badge">旗艦交通工具</span>
+                  <span class="tag">TDX Open API</span>
+                  <span class="tag">Home Widget</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="flagship-desc" data-i18n="flagship_desc">
+              整合桃園國際機場出入境航班動態、T1/T2 停車場剩餘車位、機場捷運倒數與高鐵客運轉乘資訊。無論是搭機出國或接送親友，都能將航班釘選為擬真登機證卡片，並在手機桌面透過 Widget 一眼掌握最新狀態。
+            </p>
+
+            <div class="app-actions">
+              <a href="https://play.google.com/store/apps/details?id=com.kitschwin.aerotpe" target="_blank" rel="noopener" class="play-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1zm12.3 12.4l-3.1-3.1v-.2l3.1-3.1.1.1 3.6 2.1c1 .6 1 1.5 0 2.1l-3.6 2.1-.1-.1zm-.2.5L12.5 12 3.7 20.8c.3.4.9.4 1.6 0l10.4-5.5zm0-6.6L5.3 3.2c-.7-.4-1.3-.4-1.6 0L12.5 12l3.2-3.3z"/>
+                </svg>
+                <span data-i18n="play_download">前往 Google Play 查看</span>
+              </a>
+              <span class="pkg-code">com.kitschwin.aerotpe</span>
+            </div>
+          </div>
+
+          <div class="feature-grid-4">
+            <div class="feature-box">
+              <strong data-i18n="f1_title">釘選登機證卡片</strong>
+              <p data-i18n="f1_desc">追蹤最多 3 班出入境班機，即時顯示報到櫃檯、登機門與行李轉盤。</p>
+            </div>
+            <div class="feature-box">
+              <strong data-i18n="f2_title">T1 / T2 停車空位即時查</strong>
+              <p data-i18n="f2_desc">串接桃機官方開放資料，隨時掌握 P1–P4 與電動車充電車位餘額。</p>
+            </div>
+            <div class="feature-box">
+              <strong data-i18n="f3_title">機捷・高鐵・客運聯運</strong>
+              <p data-i18n="f3_desc">依據班機所屬航廈（A12 / A13），同步提供機捷發車倒數與轉乘指引。</p>
+            </div>
+            <div class="feature-box">
+              <strong data-i18n="f4_title">Android 桌面即時小工具</strong>
+              <p data-i18n="f4_desc">免開啟 App，在主畫面即可左右切換釘選航班並一鍵更新動態。</p>
+            </div>
+          </div>
+        </article>
+        [END TODO: AeroTPE Flagship Card] -->
+
+        <!-- Unit Converter Series Header -->
+        <div class="series-banner">
+          <h3 data-i18n="series_title">單位換算系列（Unit Converter Series）</h3>
+          <div class="series-pills">
+            <span class="tag tag-accent" data-i18n="series_pill_1">內建四則與括號次方計算機</span>
+            <span class="tag" data-i18n="series_pill_2">台灣在地度量衡完整收錄</span>
+            <span class="tag" data-i18n="series_pill_3">自動記憶常用單位</span>
+          </div>
+        </div>
+
+        <!-- 4 Converter Apps Grid -->
+        <div class="converter-grid">
+          <!-- Weight -->
+          <article class="app-card">
+            <div>
+              <div class="app-card-top">
+                <img src="assets/icons/weight.png" alt="重量換算 App 圖示" class="app-icon-md" width="60" height="60" loading="lazy" />
+                <div>
+                  <h4 data-i18n="w_title">重量換算</h4>
+                  <p class="subtitle" data-i18n="w_sub">Weight Converter · 7 種常用單位</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="app-card-desc" data-i18n="w_desc">
+              支援市場買菜與烘焙最常用的「台斤、台兩」與國際公英制雙向即時換算，內建算式鍵盤可直接邊算總價邊轉單位。
+            </p>
+
+            <div class="unit-chips">
+              <span class="unit-chip">台斤 (600g)</span>
+              <span class="unit-chip">台兩</span>
+              <span class="unit-chip">公斤 kg</span>
+              <span class="unit-chip">公克 g</span>
+              <span class="unit-chip">磅 lb</span>
+              <span class="unit-chip">盎司 oz</span>
+            </div>
+
+            <div class="app-card-footer">
+              <a href="https://play.google.com/store/apps/details?id=com.kitschwin.weighttrans" target="_blank" rel="noopener" class="card-link">
+                <span data-i18n="google_play_link">Google Play 商店</span> ↗
+              </a>
+              <button type="button" class="try-inline-btn" data-jump-cat="weight" data-i18n="try_web_btn">在下方試算 →</button>
+            </div>
+          </article>
+
+          <!-- Length -->
+          <article class="app-card">
+            <div>
+              <div class="app-card-top">
+                <img src="assets/icons/length.png" alt="長度換算 App 圖示" class="app-icon-md" width="60" height="60" loading="lazy" />
+                <div>
+                  <h4 data-i18n="l_title">長度換算</h4>
+                  <p class="subtitle" data-i18n="l_sub">Length Converter · 16 種公英台市制</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="app-card-desc" data-i18n="l_desc">
+              完整涵蓋室內裝修與工程必備的「台尺、台寸」、市尺、公分、公尺、英尺、英寸與海里，分類清晰秒速切換。
+            </p>
+
+            <div class="unit-chips">
+              <span class="unit-chip">台尺</span>
+              <span class="unit-chip">台寸</span>
+              <span class="unit-chip">公尺 m</span>
+              <span class="unit-chip">公分 cm</span>
+              <span class="unit-chip">英尺 ft</span>
+              <span class="unit-chip">英寸 in</span>
+              <span class="unit-chip">海里 nmi</span>
+            </div>
+
+            <div class="app-card-footer">
+              <a href="https://play.google.com/store/apps/details?id=com.kitschwin.lengthtranscompose" target="_blank" rel="noopener" class="card-link">
+                <span data-i18n="google_play_link">Google Play 商店</span> ↗
+              </a>
+              <button type="button" class="try-inline-btn" data-jump-cat="length" data-i18n="try_web_btn">在下方試算 →</button>
+            </div>
+          </article>
+
+          <!-- Area -->
+          <article class="app-card">
+            <div>
+              <div class="app-card-top">
+                <img src="assets/icons/area.png" alt="面積換算 App 圖示" class="app-icon-md" width="60" height="60" loading="lazy" />
+                <div>
+                  <h4 data-i18n="a_title">面積換算</h4>
+                  <p class="subtitle" data-i18n="a_sub">Area Converter · 19 種房地產與土地單位</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="app-card-desc" data-i18n="a_desc">
+              針對台灣看屋買房與農地買賣量身打造，精準換算「坪、甲、分、厘」與平方公尺、公頃、英畝。
+            </p>
+
+            <div class="unit-chips">
+              <span class="unit-chip">坪</span>
+              <span class="unit-chip">甲</span>
+              <span class="unit-chip">分 (台制)</span>
+              <span class="unit-chip">平方公尺 m²</span>
+              <span class="unit-chip">公頃 ha</span>
+              <span class="unit-chip">英畝 ac</span>
+            </div>
+
+            <div class="app-card-footer">
+              <a href="https://play.google.com/store/apps/details?id=com.kitschwin.areatranscompose" target="_blank" rel="noopener" class="card-link">
+                <span data-i18n="google_play_link">Google Play 商店</span> ↗
+              </a>
+              <button type="button" class="try-inline-btn" data-jump-cat="area" data-i18n="try_web_btn">在下方試算 →</button>
+            </div>
+          </article>
+
+          <!-- Volume -->
+          <article class="app-card">
+            <div>
+              <div class="app-card-top">
+                <img src="assets/icons/volume.png" alt="容積換算 App 圖示" class="app-icon-md" width="60" height="60" loading="lazy" />
+                <div>
+                  <h4 data-i18n="v_title">容積換算</h4>
+                  <p class="subtitle" data-i18n="v_sub">Volume Converter · 27 種料理與材積單位</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="app-card-desc" data-i18n="v_desc">
+              獨家整合台灣廚房常用的「量米杯 (180mL)」、大匙、茶匙、美制/英制加侖，以及裝潢木材「才（立方台尺）、台升」。
+            </p>
+
+            <div class="unit-chips">
+              <span class="unit-chip">量米杯 180mL</span>
+              <span class="unit-chip">大匙 / 茶匙</span>
+              <span class="unit-chip">公升 L</span>
+              <span class="unit-chip">毫升 mL</span>
+              <span class="unit-chip">加侖 gal</span>
+              <span class="unit-chip">才 (立方台尺)</span>
+            </div>
+
+            <div class="app-card-footer">
+              <a href="https://play.google.com/store/apps/details?id=com.kitschwin.volumetranscompose" target="_blank" rel="noopener" class="card-link">
+                <span data-i18n="google_play_link">Google Play 商店</span> ↗
+              </a>
+              <button type="button" class="try-inline-btn" data-jump-cat="volume" data-i18n="try_web_btn">在下方試算 →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Unit Converter Web Playground -->
+    <section id="playground" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="pg_kicker">Interactive Web Demo</span>
+          <h2 data-i18n="pg_heading">線上即時體驗：台灣在地單位換算</h2>
+          <p data-i18n="pg_sub">採用與 KitschLab Android App 完全一致的精準換算倍率，立即在網頁上試用雙向秒速轉換。</p>
+        </div>
+
+        <div class="playground-wrap">
+          <div class="pg-top">
+            <div class="pg-tabs" role="tablist">
+              <button type="button" class="pg-tab active" data-cat="weight">
+                <img src="assets/icons/weight.png" alt="" width="20" height="20" />
+                <span data-i18n="tab_weight">重量</span>
+              </button>
+              <button type="button" class="pg-tab" data-cat="length">
+                <img src="assets/icons/length.png" alt="" width="20" height="20" />
+                <span data-i18n="tab_length">長度</span>
+              </button>
+              <button type="button" class="pg-tab" data-cat="area">
+                <img src="assets/icons/area.png" alt="" width="20" height="20" />
+                <span data-i18n="tab_area">面積</span>
+              </button>
+              <button type="button" class="pg-tab" data-cat="volume">
+                <img src="assets/icons/volume.png" alt="" width="20" height="20" />
+                <span data-i18n="tab_volume">容積</span>
+              </button>
+            </div>
+
+            <a id="pg-app-link" href="https://play.google.com/store/apps/details?id=com.kitschwin.weighttrans" target="_blank" rel="noopener" class="play-btn">
+              <span data-i18n="pg_get_app">下載此款 Android App</span> ↗
+            </a>
+          </div>
+
+          <div id="pg-presets" class="pg-presets" aria-label="Quick Presets"></div>
+
+          <div class="pg-converter-stage">
+            <div class="pg-pane input-pane">
+              <div class="pg-pane-header">
+                <select id="pg-from-unit" class="unit-select" aria-label="From Unit"></select>
+              </div>
+              <input id="pg-input" type="number" step="any" value="1" class="pg-input" aria-label="Input Value" />
+            </div>
+
+            <button type="button" id="pg-swap" class="swap-btn" aria-label="Swap Units">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </button>
+
+            <div class="pg-pane">
+              <div class="pg-pane-header">
+                <select id="pg-to-unit" class="unit-select" aria-label="To Unit"></select>
+                <button type="button" id="pg-copy" class="copy-btn" data-i18n="copy_btn">複製結果</button>
+              </div>
+              <div id="pg-output" class="pg-output">1.6666667</div>
+              <div id="pg-formula" class="pg-formula">1 kg = 1.6666667 台斤</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering & Privacy Section -->
+    <section id="craft" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="craft_kicker">Engineering &amp; Privacy</span>
+          <h2 data-i18n="craft_heading">KitschLab 的開發堅持</h2>
+          <p data-i18n="craft_sub">每一個細節都圍繞速度、準確度與使用者隱私而設計。</p>
+        </div>
+
+        <div class="craft-grid">
+          <div class="craft-card">
+            <div class="craft-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3 data-i18n="c1_title">100% Jetpack Compose 原生架構</h3>
+            <p data-i18n="c1_desc">全面採用現代 Kotlin 與 Material 3 設計語言，支援動態深淺色主題、Edge-to-Edge 全螢幕視覺與極致流暢的啟動體驗。</p>
+          </div>
+
+          <div class="craft-card">
+            <div class="craft-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="c2_title">隱私優先・零帳號綁定</h3>
+            <p data-i18n="c2_desc">旗下所有工具無需註冊或登入即可完整使用。您輸入的數值與常用單位偏好僅儲存在裝置本機，絕不上傳開發者伺服器。</p>
+          </div>
+
+          <div class="craft-card">
+            <div class="craft-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="c3_title">深耕台灣在地生活細節</h3>
+            <p data-i18n="c3_desc">從 1 台斤 = 600g、1 坪 = 400/121 m²、1 台尺 = 10/33 m 到 1 量米杯 = 180mL，精準解決跨國通用工具忽略的在地需求。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand">
+            <img src="assets/favicon.svg" alt="KitschLab Logo" class="brand-mark" width="32" height="32" />
+            <span>KitschLab</span>
+          </a>
+          <p data-i18n="footer_desc">專注打造輕快、精準、貼近日常生活的 Android 原生工具應用程式。</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4 data-i18n="footer_col_apps">應用程式</h4>
+            <ul>
+              <!-- [TODO: AeroTPE 上線後開啟]
+              <li><a href="https://play.google.com/store/apps/details?id=com.kitschwin.aerotpe" target="_blank" rel="noopener">AeroTPE</a></li>
+              -->
+              <li><a href="https://play.google.com/store/apps/details?id=com.kitschwin.weighttrans" target="_blank" rel="noopener" data-i18n="w_title">重量換算</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.kitschwin.lengthtranscompose" target="_blank" rel="noopener" data-i18n="l_title">長度換算</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.kitschwin.areatranscompose" target="_blank" rel="noopener" data-i18n="a_title">面積換算</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.kitschwin.volumetranscompose" target="_blank" rel="noopener" data-i18n="v_title">容積換算</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer_col_legal">開發者資訊與法規</h4>
+            <ul>
+              <li><a href="privacy.html" data-i18n="footer_privacy">隱私權條款 (Privacy Policy)</a></li>
+              <li><a href="mailto:kitschlab.dev@gmail.com"><span data-i18n="footer_contact">聯絡信箱</span>：kitschlab.dev@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer_rights">© 2026 KitschLab. All rights reserved.</span>
+        <span>kitschwin.github.io</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
