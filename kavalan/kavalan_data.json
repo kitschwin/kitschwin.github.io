@@ -8,8 +8,8 @@
       "name": "東北季風極限運動簽",
       "emoji": "🎢",
       "subtitle": "免費體驗神聖大噶瑪蘭帝國海盜船與雲霄飛車",
-      "validDays": 14,
-      "validityNote": "14 天"
+      "validDays": 5,
+      "validityNote": "5 天"
     },
     {
       "id": "jiaoxi_spa",
@@ -24,24 +24,24 @@
       "name": "老懂夜市吃貨簽",
       "emoji": "🍢",
       "subtitle": "核准攜帶叭哩沙青蔥油餅與包心粉圓出境",
-      "validDays": 7,
-      "validityNote": "7 天"
+      "validDays": 3,
+      "validityNote": "3 天"
     },
     {
       "id": "souvenir_biz",
       "name": "帝國伴手禮掃貨簽",
       "emoji": "🛒",
       "subtitle": "核准大量採購牛舌餅、鴨賞與奶凍捲等戰略物資",
-      "validDays": 30,
-      "validityNote": "30 天"
+      "validDays": 3,
+      "validityNote": "3 天"
     },
     {
       "id": "homecoming",
       "name": "帝國遊子返鄉探親簽",
       "emoji": "🐢",
       "subtitle": "看見龜山島即自動觸發免排隊快速通關",
-      "validDays": 90,
-      "validityNote": "90 天"
+      "validDays": 7,
+      "validityNote": "7 天"
     }
   ],
   "quizzes": [
